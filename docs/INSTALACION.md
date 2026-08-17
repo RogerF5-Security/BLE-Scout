@@ -70,7 +70,8 @@ python3 -m pip install --upgrade esptool
 ## 6. Entrar al modo de flasheo
 
 1. Desconectar el T-Dongle-S3.
-2. Mantener presionado el botón del dongle.
+2. Mantener presionado el **único botón trasero/BOOT**, visible en la cara de
+   la PCB. La cara de la pantalla no tiene botón.
 3. Conectarlo al USB sin soltar el botón.
 4. Esperar aproximadamente dos segundos y soltarlo.
 5. Identificar el puerto serie.
@@ -126,7 +127,7 @@ puerto como <code>/dev/ttyACM0</code> o <code>/dev/cu.usbmodem*</code>.
 
 1. Desconectar el dongle al terminar el flasheo.
 2. Confirmar que la microSD con <code>autorun.ds</code> está insertada.
-3. Conectarlo nuevamente sin presionar el botón.
+3. Conectarlo nuevamente sin presionar el botón trasero/BOOT.
 4. Esperar el escaneo BLE de 45 segundos.
 5. Confirmar en pantalla:
 
@@ -146,7 +147,8 @@ SD SAVED
 ### No aparece el puerto COM
 
 - Probar otro puerto USB o cable de datos.
-- Repetir la secuencia manteniendo presionado el botón al conectar.
+- Repetir la secuencia manteniendo presionado el botón trasero/BOOT al
+  conectar.
 - Revisar el Administrador de dispositivos.
 - Cerrar monitores serie que estén usando el puerto.
 

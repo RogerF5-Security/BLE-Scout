@@ -23,7 +23,7 @@ DELAY 4000
 LED_G
 BLE_SCOUT_DISPLAY_COMPLETE
 
-REM Click corto: repetir BLE. Pulsacion larga: inventario Wi-Fi 2.4 GHz.
+REM Boton trasero/BOOT (GPIO 0): click corto BLE; pulsacion larga Wi-Fi 2.4 GHz.
 WAIT_FOR_BUTTON_PRESS
 
 IF (BUTTON_SHORT_PRESS())

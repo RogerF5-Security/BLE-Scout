@@ -16,10 +16,18 @@ Al energizar el dispositivo:
 
 ## Controles
 
-- **Pulsación corta:** reinicia inmediatamente el flujo BLE.
-- **Pulsación larga:** inventario de puntos de acceso Wi-Fi 2.4 GHz durante
+Ambas acciones usan el **único botón trasero/BOOT (GPIO 0)**, situado en la
+cara de la PCB. La cara frontal de la pantalla no tiene botón. El firmware lo
+lee como activo en bajo.
+
+- **Pulsación corta del botón trasero:** reinicia inmediatamente el flujo BLE.
+- **Pulsación larga del botón trasero:** inventario de puntos de acceso Wi-Fi 2.4 GHz durante
   20 segundos; guarda la lista en la microSD y vuelve al flujo BLE tras la
   siguiente interacción.
+
+Mantener este botón presionado mientras se conecta el USB es una acción
+distinta: pone el ESP32-S3 en modo de flasheo. Para iniciar una auditoría normal,
+se conecta el dongle sin mantenerlo presionado.
 
 ## Dashboard
 

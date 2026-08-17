@@ -14,7 +14,7 @@ Configuración de compilación:
 | Particionado usado | USB Army Knife <code>default_8MB.csv</code> |
 | Pantalla | TFT 160 × 80 |
 | Almacenamiento | microSD por SD_MMC |
-| Botón | GPIO 0 |
+| Botón trasero/BOOT | GPIO 0, activo en bajo |
 | LED | APA102, datos GPIO 40, reloj GPIO 39 |
 | Bluetooth | BLE mediante NimBLE |
 | Wi-Fi | 2.4 GHz |

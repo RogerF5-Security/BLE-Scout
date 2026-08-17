@@ -73,11 +73,20 @@ está esperando la siguiente pulsación.
 
 ## Controles físicos
 
+El T-Dongle-S3 no tiene botón en la cara de la pantalla. Las acciones se
+realizan con el único botón **trasero/BOOT**, ubicado sobre la PCB y conectado
+a GPIO 0 (activo en bajo). Al encender normalmente, no debe mantenerse
+presionado.
+
 | Acción | Resultado |
 |---|---|
-| Pulsación corta | Nuevo escaneo BLE de 45 segundos |
-| Pulsación larga | Inventario Wi-Fi 2.4 GHz de 20 segundos |
+| Pulsación corta del botón trasero | Nuevo escaneo BLE de 45 segundos |
+| Pulsación larga del botón trasero | Inventario Wi-Fi 2.4 GHz de 20 segundos |
 | Desconectar y conectar | Inicia nuevamente el flujo automático |
+
+El mismo botón cumple dos funciones según el momento: si se mantiene
+presionado mientras se conecta el USB, entra al cargador ROM para flashear; una
+vez iniciado BLE Scout, las pulsaciones corta y larga controlan las auditorías.
 
 ## Panel web
 
@@ -119,7 +128,7 @@ El binario publicado está compilado específicamente para:
 - Flash de 16 MB
 - TFT 160 × 80
 - microSD mediante SD_MMC
-- botón en GPIO 0 y LED APA102
+- único botón trasero/BOOT en GPIO 0 (activo en bajo) y LED APA102
 
 No se debe usar el binario precompilado en T-Watch, Pocket Dongle, ESP32-S2,
 RP2040 u otras placas. El código puede portarse y recompilarse, pero esas

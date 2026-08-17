@@ -9,7 +9,7 @@ La lámina identifica los componentes utilizados por BLE Scout:
 - ESP32-S3.
 - Pantalla TFT 160 × 80.
 - Puerto USB-A.
-- Botón físico.
+- Único botón trasero/BOOT en GPIO 0; la cara de la pantalla no tiene botón.
 - microSD interna.
 - Radio BLE y Wi-Fi 2.4 GHz.
 
@@ -23,6 +23,9 @@ El flujo resume la operación autónoma:
 2. Escanear anuncios BLE durante 45 segundos.
 3. Guardar reportes CSV y HTML en la microSD.
 4. Abrir el panel local en <http://4.3.2.1:8080/>.
+
+El recuadro inferior muestra el reverso del dongle: la pulsación corta y la
+pulsación larga se realizan sobre ese botón trasero, no sobre la pantalla.
 
 ## Evidencia física
 
