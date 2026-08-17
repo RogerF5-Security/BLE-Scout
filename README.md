@@ -12,8 +12,11 @@ evidencias CSV y HTML en la tarjeta microSD. Al terminar levanta un panel web
 local para consultar y descargar los resultados desde un teléfono o una PC.
 
 <p align="center">
-  <img src="docs/images/device-radar.png" width="560" alt="BLE Scout ejecutándose en un LILYGO T-Dongle-S3">
+  <img src="docs/images/lilygo-t-dongle-s3-hardware-infographic.png" width="100%" alt="Infografía técnica del LILYGO T-Dongle-S3 con BLE Scout">
 </p>
+
+La [galería técnica](docs/INFOGRAFIAS.md) incluye las infografías completas y
+fotografías de la validación física.
 
 ## Descarga rápida
 
@@ -45,6 +48,10 @@ dispositivos encontrados.
 
 ## Flujo de uso
 
+<p align="center">
+  <img src="docs/images/ble-scout-workflow-infographic.png" width="100%" alt="Flujo de funcionamiento de BLE Scout">
+</p>
+
 1. Insertar la microSD FAT32 con [sd/autorun.ds](sd/autorun.ds) en la raíz.
 2. Conectar el dongle a una fuente USB o computadora.
 3. Esperar el escaneo de 45 segundos. Durante este periodo el punto de acceso
@@ -59,6 +66,10 @@ dispositivos encontrados.
 
 El texto **Running** después del escaneo es normal: el script sigue activo y
 está esperando la siguiente pulsación.
+
+<p align="center">
+  <img src="docs/images/device-radar.png" width="560" alt="Ejecución real de BLE Scout en un LILYGO T-Dongle-S3">
+</p>
 
 ## Controles físicos
 
@@ -130,7 +141,7 @@ BLE-Scout/
 ├── sd/autorun.ds      Automatización que se copia a la microSD
 ├── tools/             Flasheo y verificación para Windows
 ├── source/overlay/    Código modificado sobre USB Army Knife
-└── docs/              Instalación, uso, compatibilidad e imágenes
+└── docs/              Instalación, uso, compatibilidad, galería e imágenes
 ~~~
 
 ## Créditos
