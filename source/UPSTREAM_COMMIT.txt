@@ -1,0 +1,4 @@
+USB Army Knife upstream
+Repository: https://github.com/i-am-shodan/USBArmyKnife
+Commit: 59db1bab0ce06497023118211a4c073ec6f36453
+Environment: LILYGO-T-Dongle-S3

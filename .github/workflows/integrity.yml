@@ -1,0 +1,27 @@
+name: Firmware integrity
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify firmware SHA-256
+        working-directory: firmware
+        run: sha256sum --check SHA256SUMS.txt
+
+      - name: Confirm required release files
+        shell: bash
+        run: |
+          test -s sd/autorun.ds
+          test -s docs/INSTALACION.md
+          test -s docs/USO.md
+          test -s source/overlay/ui/content/ble.html

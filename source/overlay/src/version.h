@@ -1,0 +1,2 @@
+#pragma once
+const char GIT_COMMIT_HASH[] = "59db1bab0ce06497023118211a4c073ec6f36453-BLESCOUT2";

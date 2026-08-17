@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BLE Scout</title>
+  <style>
+    :root{color-scheme:dark;--bg:#061016;--card:#0b2029;--line:#164a59;--cyan:#35e7ff;--green:#58ff91;--muted:#91aab2}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80px 0,#12313c 0,var(--bg) 45%);color:#eefcff;font:16px system-ui,-apple-system,sans-serif}
+    main{max-width:760px;margin:auto;padding:18px}.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    h1{font-size:25px;margin:0;color:var(--cyan);letter-spacing:.08em}.online{padding:7px 11px;border:1px solid #23758a;border-radius:999px;color:var(--green);font-size:13px}
+    .radar{position:relative;width:126px;height:126px;margin:8px auto 18px;border:2px solid #1e8ba1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 19px,#124552 20px 21px),linear-gradient(90deg,transparent 49%,#185360 50%,transparent 51%),linear-gradient(transparent 49%,#185360 50%,transparent 51%);overflow:hidden}
+    .radar:before{content:"";position:absolute;width:50%;height:50%;left:50%;top:0;background:linear-gradient(45deg,transparent 47%,var(--green));transform-origin:0 100%;animation:sweep 2.5s linear infinite}.radar:after{content:"";position:absolute;left:28px;top:35px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:55px 30px 0 var(--green),33px 58px 0 var(--cyan),66px 68px 0 #fff}
+    @keyframes sweep{to{transform:rotate(360deg)}}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{background:linear-gradient(145deg,#0d2832,var(--card));border:1px solid var(--line);border-radius:14px;padding:15px}.label{color:var(--muted);font-size:13px;text-transform:uppercase}.value{font-size:25px;font-weight:700;margin-top:4px}.ok{color:var(--green)}
+    h2{font-size:17px;margin:24px 0 10px}.files{display:grid;gap:9px}.file{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.file span{overflow-wrap:anywhere}.actions{display:flex;gap:6px}a,button{border:1px solid #21839a;background:#0f3440;color:#eaffff;border-radius:9px;padding:8px 10px;text-decoration:none;font-weight:600}button{width:100%;margin-top:14px}.note{color:var(--muted);font-size:13px;line-height:1.45;margin-top:18px}.error{color:#ff8290}.empty{color:var(--muted);padding:14px 0}
+  </style>
+</head>
+<body>
+<main>
+  <div class="head"><h1>BLE SCOUT</h1><div id="online" class="online">CONECTANDO</div></div>
+  <div class="radar" aria-hidden="true"></div>
+  <section class="grid">
+    <div class="card"><div class="label">Estado</div><div id="status" class="value">---</div></div>
+    <div class="card"><div class="label">BLE únicos</div><div id="unique" class="value ok">0</div></div>
+    <div class="card"><div class="label">Errores</div><div id="errors" class="value">0</div></div>
+    <div class="card"><div class="label">Memoria usada</div><div id="memory" class="value">--%</div></div>
+  </section>
+  <h2>Reportes guardados en la SD</h2>
+  <section id="files" class="files"><div class="empty">Consultando archivos...</div></section>
+  <button onclick="refreshData()">Actualizar</button>
+  <p class="note">Clic corto en el dongle: nuevo escaneo BLE. Pulsación larga: inventario Wi-Fi. El AP se apaga durante el escaneo y vuelve al finalizar.</p>
+</main>
+<script>
+  const byId=id=>document.getElementById(id);
+  function escapeHtml(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function reportBase(path){return path.replace(/\.(csv|html)$/i,'');}
+  async function refreshData(){
+    try{
+      const response=await fetch('/data.json?ts='+Date.now(),{cache:'no-store'});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      const data=await response.json();
+      byId('online').textContent='EN LÍNEA';
+      byId('online').className='online';
+      byId('status').textContent=data.status||'Listo';
+      byId('unique').textContent=data.bleScoutCount??0;
+      byId('errors').textContent=data.errorCount??0;
+      byId('errors').className='value '+((data.errorCount??0)>0?'error':'ok');
+      byId('memory').textContent=(data.heapUsagePc??0)+'%';
+      const reports=(data.fileListing||[]).filter(f=>/^\/BLE_Scout_\d+\.(csv|html)$/i.test(f)).sort().reverse();
+      const groups={};
+      reports.forEach(path=>(groups[reportBase(path)]??=[]).push(path));
+      const entries=Object.entries(groups);
+      byId('files').innerHTML=entries.length?entries.map(([base,paths])=>{
+        const name=escapeHtml(base.slice(1));
+        const links=paths.sort((a,b)=>a.endsWith('.html')?-1:1).map(path=>{
+          const type=path.endsWith('.html')?'HTML':'CSV';
+          return `<a href="/download?filename=${encodeURIComponent(path)}" target="_blank">${type}</a>`;
+        }).join('');
+        return `<div class="file"><span>${name}</span><div class="actions">${links}</div></div>`;
+      }).join(''):'<div class="empty">Todavía no hay reportes.</div>';
+    }catch(error){
+      byId('online').textContent='SIN RESPUESTA';
+      byId('online').className='online error';
+    }
+  }
+  refreshData();setInterval(refreshData,3000);
+</script>
+</body>
+</html>
