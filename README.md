@@ -1,5 +1,7 @@
 # BLE Scout para LILYGO T-Dongle-S3
 
+[![Lenguaje C++](https://img.shields.io/badge/lenguaje-C%2B%2B-00599C?logo=cplusplus&logoColor=white)](source/overlay) ![Build](https://img.shields.io/badge/build-firmware%20precompilado-277da1) [![Integridad](https://github.com/RogerF5-Security/BLE-Scout/actions/workflows/integrity.yml/badge.svg)](https://github.com/RogerF5-Security/BLE-Scout/actions/workflows/integrity.yml)
+
 [![Release](https://img.shields.io/github/v/release/RogerF5-Security/BLE-Scout?display_name=tag)](https://github.com/RogerF5-Security/BLE-Scout/releases/latest)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 [![Hardware](https://img.shields.io/badge/hardware-LILYGO%20T--Dongle--S3-00bcd4)](docs/COMPATIBILIDAD.md)
@@ -10,6 +12,8 @@ T-Dongle-S3 con pantalla**. Al conectarlo, realiza un escaneo BLE pasivo,
 deduplica dispositivos, muestra un radar animado en la pantalla y guarda
 evidencias CSV y HTML en la tarjeta microSD. Al terminar levanta un panel web
 local para consultar y descargar los resultados desde un teléfono o una PC.
+
+**Problema que resuelve:** levantar un inventario BLE pasivo con evidencia descargable sin depender de un portátil durante la observación. El dashboard se sirve en la red local del dispositivo; no es una demo pública accesible por Internet.
 
 <p align="center">
   <img src="docs/images/lilygo-t-dongle-s3-hardware-infographic.png" width="100%" alt="Infografía técnica del LILYGO T-Dongle-S3 con BLE Scout">
@@ -165,3 +169,5 @@ BLE Scout se construyó sobre:
 Proyecto publicado por
 [RogerF5-Security](https://github.com/RogerF5-Security). Licencia
 [MIT](LICENSE).
+
+**Uso autorizado:** opera el firmware solo en entornos controlados y auditorías con permiso. Gestiona MAC, nombres y reportes según el alcance y la política de conservación de evidencias.
